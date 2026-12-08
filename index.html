@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2498ed">
+<title>Garama Dice — Virtual Dice Simulator</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="brand">
+  <a class="brand-banner-link" href="#" aria-label="Garama Dice home">
+    <img class="brand-banner" src="garama-logo-transparent.png" alt="GARAMA DICE — VIRTUAL DICE SIMULATOR">
+  </a>
+</header>
+
+<main>
+  <div class="game-layout">
+    <aside class="sponsors">
+      <h2 data-i18n="trusted">PARTNERS</h2>
+      <a class="sponsor partner-krozzyie" href="https://www.tiktok.com/@westraayff" target="_blank" rel="noopener noreferrer" aria-label="Krozzyie TikTok profile">
+        <span class="krozzyie-avatar" aria-hidden="true">K</span>
+        <span class="partner-copy"><b>KROZZYIE ✓</b><small>@westraayff</small></span>
+      </a>
+    </aside>
+
+    <section class="game-card">
+      <h1 data-i18n="rollTitle">ROLL COLOR DICE</h1>
+      <div class="controls">
+        <select id="diceCount" aria-label="Number of dice">
+          <option value="1">1 DICE</option><option value="2">2 DICE</option><option value="3">3 DICE</option><option value="4" selected>4 DICE</option><option value="5">5 DICE</option><option value="6">6 DICE</option><option value="8">8 DICE</option><option value="10">10 DICE</option><option value="20">20 DICE</option><option value="50">50 DICE</option><option value="100">100 DICE</option>
+        </select>
+        <select id="colorMode" aria-label="Color mode"><option value="colors">COLOR DICE</option><option value="random">RANDOM COLOR</option></select>
+        <select id="faceMode" aria-label="Selected face"><option value="all">SELECT 1</option><option>SELECT 2</option><option>SELECT 3</option><option>SELECT 4</option><option>SELECT 5</option><option>SELECT 6</option></select>
+      </div>
+      <div class="dice-stage" id="diceStage" aria-live="polite"></div>
+      <div class="session-id">ID: <b id="sessionId">T1CSJmh3cu</b></div>
+      <button class="verify" id="verifyHistory">⏱ &nbsp; <u data-i18n="verify">Verify History</u></button>
+
+      <div class="roll-area">
+        <button class="roll-button" id="rollButton" data-i18n="goAgain">GO AGAIN !</button>
+        <section class="manual-calculator" aria-label="Independent score calculator">
+          <div class="manual-controls">
+            <div class="manual-side">
+              <button id="minusOne" type="button">-1</button>
+              <button id="minusTen" type="button">-10</button>
+            </div>
+            <div class="manual-value-group"><img id="manualCharacter" class="manual-character" alt="" hidden><strong id="manualValue" aria-live="polite">0</strong></div>
+            <div class="manual-side">
+              <button id="plusOne" type="button">+1</button>
+              <button id="plusTen" type="button">+10</button>
+            </div>
+          </div>
+        </section>
+        <section class="brainrot-picker" aria-label="Choose a brainrot">
+          <div class="brainrot-heading" data-i18n="chooseBrainrot">CHOOSE YOUR BRAINROT</div>
+          <div class="brainrot-options">
+            <button class="brainrot-option" type="button" data-brainrot="garama-madundung" aria-pressed="false">
+              <span class="brainrot-art brainrot-art-gm" aria-hidden="true"><img src="garama-madundung.png" alt=""></span>
+              <span class="brainrot-name">Garama and Madundung</span>
+            </button>
+            <button class="brainrot-option" type="button" data-brainrot="dragon-cannelloni" aria-pressed="false">
+              <span class="brainrot-art brainrot-art-dragon" aria-hidden="true"><img src="dragon-cannelloni.png" alt=""></span>
+              <span class="brainrot-name">Dragon Cannelloni</span>
+            </button>
+          </div>
+        </section>
+        <div class="roll-total">
+          <span data-i18n="totalRolls">TOTAL ROLLS</span>
+          <strong id="rollCount" aria-live="polite">0</strong>
+        </div>
+        <div class="streak"><span data-i18n="rollStreak">Roll Streak:</span> <b id="streak">0</b> 🐼</div>
+        <div class="online"><i></i> <span data-i18n="usersOnline">Users online:</span> <span id="onlineCount">524</span></div>
+        <div class="possible"><span data-i18n="possibleColors">Possible colors are:</span> <b class="red">Red</b>, <b class="orange">Orange</b>, <b class="yellow">Yellow</b>, <b class="green">Green</b>, <b class="blue">Blue</b> and <b class="purple">Purple</b>.</div>
+        <label class="anti-ban" title="Hides dice colors on screen while keeping the real results unchanged"><span data-i18n="antiBan">Anti-Ban Mode</span> <input id="antiBan" type="checkbox" aria-label="Toggle visual dice privacy mode"><span class="switch"></span></label>
+      </div>
+    </section>
+
+    <aside class="sponsors right-sponsors">
+      <h2 data-i18n="trusted">PARTNERS</h2>
+      <a class="sponsor partner-krozzyie" href="https://www.tiktok.com/@westraayff" target="_blank" rel="noopener noreferrer" aria-label="Krozzyie TikTok profile">
+        <span class="krozzyie-avatar" aria-hidden="true">K</span>
+        <span class="partner-copy"><b>KROZZYIE ✓</b><small>@westraayff</small></span>
+      </a>
+    </aside>
+  </div>
+
+
+  <nav class="section-nav" aria-label="Main sections">
+    <a href="#auctionPanel" data-i18n="auctionNav">AUCTION</a>
+  </nav>
+  <div class="auction-timer-strip" id="auctionTimerStrip">
+    <span class="auction-timer-label">AUCTION TIMER</span>
+    <strong id="auctionTimerDisplay">00:00</strong>
+    <span id="auctionTimerState">Timer off</span>
+  </div>
+  <section class="info-card auction-panel" id="auctionPanel">
+    <div class="auction-heading auction-panel-drag-handle" id="auctionPanelDragHandle" title="Перетащите аукцион за заголовок">
+      <div><span class="auction-kicker">GARAMA DICE</span><h2 data-i18n="auctionTitle">AUCTION</h2></div>
+      <div class="auction-header-actions"><div class="auction-size-controls"><button type="button" id="auctionSizeDown" aria-label="Decrease auction size">−</button><button type="button" id="auctionSizeUp" aria-label="Increase auction size">+</button></div><button class="auction-create-toggle" id="auctionEntryStatusToggle" type="button">ENTRY STATUS</button></div>
+    </div>
+    <div class="auction-entries-board" id="auctionEntriesBoard"><div class="auction-entry-summary auction-board-drag-handle" id="auctionBoardDragHandle" title="Перетащите таблицу за эту панель"><b data-i18n="auctionEntriesTitle">AUCTION ENTRIES</b><span id="auctionEntryCount">0</span><i>⠿</i></div><div class="auction-entries-grid" id="auctionEntriesGrid"><div class="auction-empty" data-i18n="auctionEntriesEmpty">Entries will appear here when an admin adds participants.</div></div></div>
+  </section>
+
+  <section class="auction-entry-status-window" id="auctionEntryStatusWindow" hidden aria-label="Entry status">
+    <header class="auction-ranking-head auction-ranking-drag-handle" id="auctionStatusDragHandle">
+      <div><small>GARAMA DICE</small><b>ENTRY STATUS</b></div>
+      <button type="button" id="auctionStatusClose" aria-label="Закрыть">×</button>
+    </header>
+    <div class="auction-status-summary">
+      <span>ВСЕГО ENTRY <b id="auctionStatusTotal">0</b></span>
+      <span>ОСТАЛОСЬ <b id="auctionStatusRemaining">0</b></span>
+    </div>
+    <div class="auction-ranking-columns"><span>УЧАСТНИК</span><span>ВСЕГО</span><span>ОСТАЛОСЬ</span></div>
+    <div class="auction-ranking-viewport" id="auctionRankingViewport">
+      <div class="auction-ranking-list" id="auctionRankingList"><div class="auction-ranking-empty">Пока нет участников</div></div>
+    </div>
+    <div class="auction-ranking-foot">АВТОПРОКРУТКА · ENTRY ПО УБЫВАНИЮ</div>
+  </section>
+
+<button class="auction-admin-fab" id="auctionAdminToggle" type="button" aria-label="Open admin panel">⚙ ADMIN</button>
+<div class="auction-emergency-controls" aria-label="Emergency controls"><button type="button" id="auctionEmergencyStopDraw">■ STOP AUCTION</button><button type="button" id="auctionEmergencyStopTimer">■ STOP TIMER</button></div>
+<div class="auction-admin-backdrop" id="auctionAdminModal" hidden>
+<section class="auction-admin-window" role="dialog" aria-modal="true" aria-labelledby="auctionAdminTitle">
+<button class="auction-admin-close" id="auctionAdminClose" type="button" aria-label="Close">×</button>
+<h2 id="auctionAdminTitle" class="auction-admin-drag-handle" data-i18n="auctionAdminTitle" title="Drag to move">AUCTION ADMIN PANEL <span class="drag-hint">⠿</span></h2>
+<p class="auction-admin-help" data-i18n="auctionAdminHelp">Add a nickname and the number of entries. Each entry gets its own unique generated avatar.</p> 
+      <div class="auction-timer-settings">
+        <b>AUCTION TIMER SETTINGS</b>
+        <label class="auction-timer-enable"><input id="auctionTimerEnabled" type="checkbox"> Enable countdown timer</label>
+        <label>Duration (minutes)<input id="auctionTimerMinutes" type="number" min="1" max="1440" value="10"></label>
+        <div class="auction-timer-actions">
+          <button type="button" id="auctionTimerStart">START / RESUME</button>
+          <button type="button" id="auctionTimerPause">PAUSE</button>
+          <button type="button" id="auctionTimerStop">STOP</button>
+        </div>
+        <small>When disabled, the timer is hidden from the auction countdown and does not run.</small>
+      </div>
+<form id="auctionEntryForm" class="auction-entry-form">
+<label><span data-i18n="auctionNickname">Nickname</span><input id="auctionNickname" maxlength="24" required placeholder="e.g. koxu"></label>
+<label><span data-i18n="auctionEntryAmount">Number of entries</span><input id="auctionEntryAmount" type="number" min="1" max="500" value="1" required></label>
+<button type="submit" class="auction-submit" data-i18n="auctionAddEntries">ADD ENTRIES</button>
+</form>
+<div class="auction-admin-list-title" data-i18n="auctionParticipants">PARTICIPANTS</div>
+<div id="auctionAdminParticipants" class="auction-admin-participants"></div>
+<div class="auction-draw-controls">
+  <button id="auctionStartDraw" class="auction-start-draw" type="button" data-i18n="auctionStartDraw" disabled>START ROULETTE</button>
+  <span id="auctionDrawStatus" class="auction-draw-status" data-i18n="auctionNeedPlayers">Need at least 2 different players</span>
+</div>
+<div id="auctionDrawArena" class="auction-draw-arena" hidden>
+  <div class="auction-draw-topline"><b data-i18n="auctionElimination">ELIMINATION</b><span id="auctionDrawRemaining"></span></div>
+  <div id="auctionDrawPlayers" class="auction-draw-players"></div>
+  <div id="auctionDrawWinner" class="auction-draw-winner" hidden></div>
+</div>
+<button id="auctionClearEntries" class="auction-clear-entries" type="button" data-i18n="auctionClearEntries">CLEAR ALL ENTRIES</button>
+</section></div>
+
+  <section class="info-card history-card" id="historyPanel">
+    <button class="close" id="closeHistory" aria-label="Close history">×</button>
+    <h2 data-i18n="lastRolls">YOUR LAST 20 ROLLS</h2>
+    <div class="stats-box"><b data-i18n="stats">STATS:</b><div id="colorStats" class="color-stats"></div><b data-i18n="longest">LONGEST STREAK:</b><div id="longestStreak" data-i18n="noStreak">No streaks yet</div></div>
+    <div class="roll-list" id="rollList"><b data-i18n="thisRoll">THIS ROLL:</b><p data-i18n="empty">Your rolls will appear here.</p></div>
+  </section>
+
+  <section class="info-card explainer">
+    <h2 data-i18n="howTitle">HOW DO THESE VIRTUAL DICE WORK?</h2>
+    <p data-i18n="howP1">This website uses virtual dice created with an algorithm that assigns equal probabilities to every possible outcome. By clicking the 'Go Again' button you can re-roll all the dice on this page.</p>
+    <p data-i18n="howP2">This page allows you to choose any number of dice between 1 and 100, each having 6 sides and 6 possible colors:</p>
+    <p class="color-words"><span class="red">Red</span>, <span class="orange">Orange</span>, <span class="yellow">Yellow</span>, <span class="green">Green</span>, <span class="blue">Blue</span> and <span class="purple">Purple</span>.</p>
+  </section>
+
+  <section class="info-card about">
+    <h2 data-i18n="aboutTitle">ABOUT US</h2>
+    <p data-i18n="aboutP">Krozzyie-Dice.com is an online dice simulator that anyone can use to roll virtual dice when no real dice are available. With this free simulator you can roll dice for online games, board games, or any other game of chance.</p>
+  </section>
+</main>
+<footer>
+  <nav><a href="#" data-i18n="footerDice">DICE ROLLER</a><a href="#" data-i18n="footerColor">COLOR DICE</a><a href="#chances" data-i18n="footerWhat">WHAT ARE DICE?</a><a href="#" data-i18n="footerGames">DICE GAMES</a></nav>
+  <nav><a href="#" data-i18n="footerHome">HOME</a><a href="#" data-i18n="footerPrivacy">PRIVACY POLICY</a><a href="#" data-i18n="footerAdfree">AD-FREE LOGIN</a><a href="#" data-i18n="footerSponsor">SPONSOR LOGIN</a></nav>
+  <select id="languageSelect" aria-label="Change language">
+    <option value="en">English</option><option value="ru">Русский</option>
+    <option value="es">Español</option><option value="fr">Français</option>
+    <option value="de">Deutsch</option><option value="pt">Português</option>
+    <option value="it">Italiano</option><option value="tr">Türkçe</option>
+    <option value="zh">简体中文</option><option value="ja">日本語</option>
+  </select>
+  <small>© 2026 GARAMA DICE</small>
+</footer>
+
+<div class="modal-backdrop" id="modal" hidden><div class="modal"><button class="close" id="closeModal">×</button><h2 data-i18n="lastRolls">YOUR LAST 20 ROLLS</h2><div id="modalContent"></div></div></div>
+<script src="app.js"></script>
+
+
+<div class="dice-loading-screen" id="diceLoadingScreen" aria-hidden="true">
+  <div class="dice-loading-cubes" aria-label="Rolling dice">
+    <span class="loading-die"><i></i></span>
+    <span class="loading-die"><i></i></span>
+    <span class="loading-die"><i></i></span>
+    <span class="loading-die"><i></i></span>
+  </div>
+</div>
+</body></html>
